@@ -1,0 +1,22 @@
+{
+  "name": "meu-crm",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "criar-contatos": "node --no-warnings --env-file=.env.local scripts/criar-contatos.mjs",
+    "listar-contatos": "node --no-warnings --env-file=.env.local scripts/listar-contatos.mjs",
+    "criar-anotacoes": "node --no-warnings --env-file=.env.local scripts/criar-anotacoes.mjs",
+    "criar-tentativas": "node --no-warnings --env-file=.env.local scripts/criar-tentativas.mjs",
+    "definir-acesso": "node --no-warnings --env-file=.env.local scripts/definir-acesso.mjs",
+    "criar-usuarios": "node --no-warnings --env-file=.env.local scripts/criar-usuarios.mjs"
+  },
+  "dependencies": {
+    "mongodb": "^7.10.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

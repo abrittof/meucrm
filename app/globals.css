@@ -1,0 +1,579 @@
+/* Cores e formas do design.md */
+:root {
+  --fundo: #fafaf7;
+  --superficie: #ffffff;
+  --borda: #e6e4de;
+  --texto: #17181c;
+  --texto-apoio: #6b6e76;
+  --destaque: #1d4ed8;
+  --destaque-hover: #1e40af;
+  --erro: #b91c1c;
+  --raio: 10px;
+
+  /* Etapas do funil: só nas etiquetas */
+  --etapa-novo: #64748b;
+  --etapa-em-contato: #d97706;
+  --etapa-proposta: #7c3aed;
+  --etapa-cliente: #15803d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 64px 32px 96px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.apoio {
+  margin: 0;
+  color: var(--texto-apoio);
+}
+
+.topo {
+  margin-bottom: 40px;
+}
+
+/* Superfícies: branco com borda sutil, sem sombra */
+.cartao {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 28px;
+}
+
+.cartao + .cartao {
+  margin-top: 24px;
+}
+
+/* Formulário */
+.formulario h2 {
+  margin-bottom: 20px;
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.campo input {
+  font: inherit;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 10px 12px;
+}
+
+.campo input:focus {
+  outline: none;
+  border-color: var(--destaque);
+  box-shadow: 0 0 0 3px rgb(29 78 216 / 0.12);
+}
+
+.campo input[aria-invalid="true"] {
+  border-color: var(--erro);
+}
+
+.mensagem-erro {
+  margin: 14px 0 0;
+  color: var(--erro);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.botao {
+  margin-top: 20px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: var(--destaque);
+  border: none;
+  border-radius: var(--raio);
+  padding: 11px 20px;
+  cursor: pointer;
+}
+
+.botao:hover {
+  background: var(--destaque-hover);
+}
+
+.botao:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+/* Lista */
+.lista-topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.lista-topo .apoio {
+  font-size: 14px;
+}
+
+.vazio {
+  padding: 24px 0 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texto-apoio);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--borda);
+}
+
+td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--borda);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+td.nome,
+td.telefone {
+  white-space: nowrap;
+}
+
+td.nome {
+  font-weight: 600;
+}
+
+/* Etiqueta de etapa */
+.etapa {
+  --cor: var(--etapa-novo);
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cor);
+  background: color-mix(in srgb, var(--cor) 10%, white);
+  border: 1px solid color-mix(in srgb, var(--cor) 30%, white);
+  border-radius: 999px;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+
+.etapa[data-etapa="em contato"] { --cor: var(--etapa-em-contato); }
+.etapa[data-etapa="proposta"] { --cor: var(--etapa-proposta); }
+.etapa[data-etapa="cliente"] { --cor: var(--etapa-cliente); }
+
+@media (max-width: 720px) {
+  .container {
+    padding: 40px 20px 64px;
+  }
+  .campos {
+    grid-template-columns: 1fr;
+  }
+  table {
+    font-size: 14px;
+  }
+}
+
+.campo input::placeholder {
+  color: var(--texto-apoio);
+  opacity: 0.6;
+}
+
+/* Texto só para leitores de tela */
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Botão secundário: borda, sem preenchimento */
+td.acoes {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.botao-secundario {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.botao-secundario:hover {
+  border-color: var(--destaque);
+  color: var(--destaque);
+}
+
+.botao-secundario[aria-expanded="true"] {
+  border-color: var(--destaque);
+  color: var(--destaque);
+}
+
+.contador {
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  color: var(--texto-apoio);
+}
+
+.botao-secundario[aria-expanded="true"] .contador {
+  color: var(--destaque);
+  border-color: color-mix(in srgb, var(--destaque) 30%, white);
+  background: color-mix(in srgb, var(--destaque) 6%, white);
+}
+
+/* Painel de anotações aberto abaixo do contato */
+tr.linha-aberta td {
+  border-bottom: none;
+}
+
+tr.linha-anotacoes > td {
+  padding: 0 12px 20px;
+}
+
+.painel-anotacoes {
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 24px;
+  display: grid;
+  gap: 24px;
+}
+
+.campo textarea {
+  font: inherit;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 10px 12px;
+  resize: vertical;
+  min-height: 80px;
+}
+
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--destaque);
+  box-shadow: 0 0 0 3px rgb(29 78 216 / 0.12);
+}
+
+.campo textarea[aria-invalid="true"] {
+  border-color: var(--erro);
+}
+
+.campo textarea::placeholder {
+  color: var(--texto-apoio);
+  opacity: 0.6;
+}
+
+.painel-anotacoes .botao {
+  margin-top: 14px;
+}
+
+.sem-anotacoes {
+  font-size: 14px;
+}
+
+.historico {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--borda);
+}
+
+.historico li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+.historico li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.historico time {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texto-apoio);
+  margin-bottom: 4px;
+}
+
+.historico p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+/* Topo com o botão Sair */
+.topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Tela de login */
+.tela-login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+}
+
+.formulario-login {
+  width: 100%;
+  max-width: 400px;
+  display: grid;
+  gap: 18px;
+  padding: 36px;
+}
+
+.formulario-login h1 {
+  font-size: 32px;
+  margin: 0;
+}
+
+.formulario-login .apoio {
+  margin: -12px 0 6px;
+}
+
+.formulario-login .mensagem-erro {
+  margin: 0;
+}
+
+.formulario-login .botao {
+  margin-top: 4px;
+  width: 100%;
+}
+
+/* Links e rodapé das telas de login/cadastro */
+a {
+  color: var(--destaque);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--destaque-hover);
+  text-decoration: underline;
+}
+
+.formulario-login .rodape-login {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+}
+
+.botao-link {
+  display: block;
+  text-align: center;
+  color: #fff;
+}
+
+.botao-link:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Topo: usuário conectado, navegação do admin e Sair */
+.topo-acoes {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.conectado {
+  font-size: 14px;
+}
+
+.conectado strong {
+  color: var(--texto);
+}
+
+.topo-nav {
+  display: flex;
+  gap: 16px;
+  font-size: 15px;
+}
+
+.topo-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.contador-destaque {
+  color: #fff;
+  background: var(--destaque);
+  border-color: var(--destaque);
+  text-align: center;
+}
+
+.botao-pequeno {
+  margin-top: 0;
+  font-size: 14px;
+  padding: 7px 14px;
+}
+
+@media (max-width: 720px) {
+  .topo {
+    flex-direction: column;
+  }
+  .topo-acoes {
+    justify-content: flex-start;
+  }
+}
+
+/* Etiqueta de etapa que também é seletor */
+.etapa-seletor {
+  position: relative;
+  padding: 0;
+}
+
+.etapa-seletor select {
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  padding: 2px 26px 2px 10px;
+  cursor: pointer;
+}
+
+.etapa-seletor select:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.etapa-seletor select:focus-visible {
+  outline: 2px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+.etapa-seletor option {
+  color: var(--texto);
+}
+
+.etapa-seletor::after {
+  content: "";
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid var(--cor);
+  border-bottom: 2px solid var(--cor);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+/* Painel com os números do funil */
+.painel-funil dl {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(4, 1fr);
+  gap: 24px;
+  margin: 0;
+}
+
+.painel-funil dl > div + div {
+  border-left: 1px solid var(--borda);
+  padding-left: 24px;
+}
+
+.painel-funil dt {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--texto-apoio);
+}
+
+.painel-funil dd {
+  margin: 4px 0 0;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.numero-etapa { --cor: var(--etapa-novo); }
+.numero-etapa[data-etapa="em contato"] { --cor: var(--etapa-em-contato); }
+.numero-etapa[data-etapa="proposta"] { --cor: var(--etapa-proposta); }
+.numero-etapa[data-etapa="cliente"] { --cor: var(--etapa-cliente); }
+
+.painel-funil .numero-etapa dt,
+.painel-funil .numero-etapa dd {
+  color: var(--cor);
+}
+
+@media (max-width: 720px) {
+  .painel-funil dl {
+    grid-template-columns: 1fr 1fr;
+  }
+  .painel-funil dl > div:first-child {
+    grid-column: 1 / -1;
+  }
+  .painel-funil dl > div + div {
+    border-left: none;
+    border-top: 1px solid var(--borda);
+    padding: 16px 0 0;
+  }
+}
